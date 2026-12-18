@@ -12,7 +12,7 @@ export default function FooterSection({ snowEnabled, onToggleSnow }) {
           <Sparkles size={13} aria-hidden="true" />
           Navidad 2026
         </span>
-        <h2 className="footer-title">¡Salud por Los Cottonones!</h2>
+        <h2 className="footer-title">¡Salud por el mejor equipo de Cotton On!</h2>
         <p className="footer-copy">
           Gracias por las risas, el aguante de este año y por compartir esta cena. Que el 2027 nos encuentre unidos, sanos y celebrando muchas metas más.
         </p>

@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, RotateCw, X } from 'lucide-react';
+import { Check, Download, RotateCw, X } from 'lucide-react';
 import LetterIcon from './LetterIcon';
+import { saveOrShareLetterImage } from '../utils/exportLetterImage';
 
 export default function LetterModal({ letter, onClose, onSpinAgain }) {
   const dialogRef = useRef(null);
-  const [copied, setCopied] = useState(false);
+  const [saveState, setSaveState] = useState('idle');
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (letter && !dialog.open) {
-      setCopied(false);
+      setSaveState('idle');
       dialog.showModal();
     } else if (!letter && dialog.open) {
       dialog.close();
@@ -52,15 +53,19 @@ export default function LetterModal({ letter, onClose, onSpinAgain }) {
     };
   }, [onClose]);
 
-  const handleCopy = async () => {
-    if (!letter) return;
-    const text = `${letter.title}\n\n${letter.paragraphs.join('\n\n')}\n\n${letter.signature}`;
+  const handleSaveImage = async () => {
+    if (!letter || saveState === 'saving') return;
+    setSaveState('saving');
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      const result = await saveOrShareLetterImage(letter);
+      if (result === 'cancelled') {
+        setSaveState('idle');
+        return;
+      }
+      setSaveState('saved');
+      setTimeout(() => setSaveState('idle'), 2400);
     } catch {
-      setCopied(false);
+      setSaveState('idle');
     }
   };
 
@@ -115,10 +120,15 @@ export default function LetterModal({ letter, onClose, onSpinAgain }) {
               <button
                 type="button"
                 className="btn-secondary"
-                onClick={handleCopy}
+                onClick={handleSaveImage}
+                disabled={saveState === 'saving'}
               >
-                {copied ? <Check size={15} /> : <Copy size={15} />}
-                {copied ? 'Copiado' : 'Copiar mensaje'}
+                {saveState === 'saved' ? <Check size={15} /> : <Download size={15} />}
+                {saveState === 'saving'
+                  ? 'Creando...'
+                  : saveState === 'saved'
+                    ? 'Imagen lista'
+                    : 'Guardar imagen'}
               </button>
 
               <button

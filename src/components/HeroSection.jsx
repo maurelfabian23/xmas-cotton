@@ -49,7 +49,7 @@ export default function HeroSection() {
       </span>
 
       <h1 className="hero-title">Feliz Navidad</h1>
-      <p className="hero-group-name">Los Cottonones</p>
+      <p className="hero-group-name">Al mejor equipo de Cotton On</p>
       <p className="hero-lead">
         Además de las cartas hechas a mano, quise regalarles este rincón especial para celebrar juntos el cierre de año.
       </p>

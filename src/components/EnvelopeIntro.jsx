@@ -34,14 +34,6 @@ export default function EnvelopeIntro({ isOpening, onOpen }) {
           <MailOpen size={18} aria-hidden="true" />
           Abrir sorpresa navideña
         </button>
-
-        <button
-          type="button"
-          className="btn-ghost-link"
-          onClick={() => onOpen(false)}
-        >
-          Entrar sin música
-        </button>
       </div>
     </div>
   );

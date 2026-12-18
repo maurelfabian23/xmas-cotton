@@ -63,9 +63,6 @@ export default function LyricsPlayer({
         <h2 id="lyrics-heading" className="section-heading is-light">
           Para cantar juntos
         </h2>
-        <p className="section-desc is-light">
-          Sigue la letra en vivo en español o toca cualquier frase para saltar a ese momento.
-        </p>
       </div>
 
       <div className="player-card">
